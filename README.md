@@ -1,6 +1,6 @@
 # LuaModQuickAPI
 
-> 给 [LuaLoader](https://github.com/lzup333/LuaLoader) 的 Mod 编写便捷层：用 **命名空间 + 类名 + 成员名**
+> 给 [LuaLoader](https://github.com/lzup333/TEFKernel-LuaLoader) 的 Mod 编写便捷层：用 **命名空间 + 类名 + 成员名**
 > 直接读写字段、调用方法、安装钩子，把成套的 `get_type → get_field → 判空 → 调用` 样板压成一行。
 
 项目名 **LuaModQuickAPI**；在 Mod 里对外的模块名 / 命名空间保持为 **`quickapi`**
