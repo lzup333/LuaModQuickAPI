@@ -695,6 +695,7 @@ local NPC_META = {
     defaults = true, ai = true, vanilla_ai = true,
     language = true,                              -- 名称（图鉴暂缓）
     loot = true, on_death = true, on_kill = true,   -- 掉落表 / 死亡回调（on_kill 同义）
+    spawn = true,        -- { weight=1, time="day", depth="surface", biomes={"forest"}, can_spawn=fn }
 }
 
 local PROJECTILE_META = {
