@@ -13,8 +13,6 @@ require("quickapi")
 
 local q = mod.quickapi
 
-mod.meta = { pkg_id = "lzup.lua.quickapidemo", version = "1.1.0" }
-
 local function InvokedLog()
     mod.info("Terraria.Item.SetDefaults 已被调用！")
 end
@@ -90,4 +88,4 @@ function setup()
     }
 end
 
-todo_list = { "setup" }
+return { init = setup }

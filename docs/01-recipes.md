@@ -123,7 +123,7 @@ mod.quickapi.add_recipe{
 ```lua
 require("quickapi")
 
-function mod.init()
+local function init()
     -- 自定义材料：2 个魔法尘 = 1 个凝胶（工作台）
     mod.quickapi.register_item{
         name     = "magic_dust",
@@ -151,6 +151,8 @@ function mod.init()
         station = 18,
     }
 end
+
+return { init = init }
 ```
 
 > 自定义物品作为**材料**或**产物**时，直接写物品名即可，QuickAPI 会在运行时解析为对应的 `runtime_id`。

@@ -1,1 +1,7 @@
-{ "main": "main.lua" }
+{
+  "schema_version": 2,
+  "entry": "main.lua",
+  "api_version": 2,
+  "version": { "name": "1.0.0", "code": 20261011 },
+  "multiplayer": { "safe": true }
+}

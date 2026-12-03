@@ -1,4 +1,9 @@
-# LuaModQuickAPI
+# LuaModQuickAPI（已废弃）
+
+> 本库不再作为 LuaLoader Mod 的依赖。内容注册的顶层字段写法已经进入
+> LuaLoader 原生 `mod.item` / `mod.projectile` / `mod.npc` / `mod.buff` /
+> `mod.tile` API；新 Mod 不应再复制或 `require("quickapi")`。本仓库仅保留作
+> 旧实现与迁移参考。
 
 > 给 [LuaLoader](https://github.com/lzup333/TEFKernel-LuaLoader) 的 Mod 编写便捷层：用 **命名空间 + 类名 + 成员名**
 > 直接读写字段、调用方法、安装钩子，把成套的 `get_type → get_field → 判空 → 调用` 样板压成一行。
@@ -13,17 +18,15 @@
 ```lua
 require("quickapi")
 
-mod.meta = { pkg_id = "lzup.lua.example", version = "1.0.0" }
-
-function InvokedLog()
+local function invoked_log()
     mod.info("Terraria.Item.SetDefaults 已被调用！")
 end
 
-function setup()
-    mod.quickapi.install_hook_postfix("Terraria", "Item", "SetDefaults", InvokedLog)
-end
-
-todo_list = { "setup" }
+return {
+    init = function()
+        mod.quickapi.install_hook_postfix("Terraria", "Item", "SetDefaults", invoked_log)
+    end,
+}
 ```
 
 ## 目录
@@ -81,8 +84,6 @@ LuaLoader 会把 `Resources/lib/` 部署到 Mod 私有目录，并把该目录�
 ```lua
 require("quickapi")   -- 之后用 mod.quickapi.*
 
-mod.meta = { pkg_id = "lzup.lua.example", version = "1.0.0" }
-
 -- 一个每帧把玩家生命锁满的小 Mod
 local function lock_life(instance)
     if not instance then return end
@@ -91,11 +92,11 @@ local function lock_life(instance)
     mod.quickapi.set_field_value("Terraria", "Player", "statLife", instance, max, "int32")
 end
 
-function setup()
-    mod.quickapi.install_hook_postfix("Terraria", "Player", "ResetEffects", lock_life)
-end
-
-todo_list = { "setup" }
+return {
+    init = function()
+        mod.quickapi.install_hook_postfix("Terraria", "Player", "ResetEffects", lock_life)
+    end,
+}
 ```
 
 ## API 速查
@@ -207,7 +208,7 @@ hook:remove()
 ```lua
 require("quickapi")
 
-function mod.init()
+local function init()
     -- 合成
     mod.quickapi.register_item{
         name    = "my_dust",
@@ -252,6 +253,8 @@ function mod.init()
         loot = { { id = 23, count = 1 } },
     }
 end
+
+return { init = init }
 ```
 
 ## 指定方法重载

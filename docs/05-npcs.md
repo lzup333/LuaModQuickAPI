@@ -169,7 +169,7 @@ local function npc_ai(npc)
     q.vec.set("Terraria", "NPC", "position", npc, x, y)
 end
 
-function mod.init()
+local function init()
     mod.quickapi.register_npc{
         name    = "TestSlime",
         texture = "TestSlime.png",
@@ -203,6 +203,8 @@ function mod.init()
         end,
     }
 end
+
+return { init = init }
 ```
 
 ## 注意事项
